@@ -1,15 +1,17 @@
 {
-  "name": "Beyond Sync",
-  "version": "1.0.0",
+  "name": "Character Sheet",
+  "version": "3.0.0",
   "manifest_version": 1,
-  "description": "Keeps HP, AC and spell slots in step with your open D&D Beyond sheet. Unofficial.",
+  "description": "Track HP, death saves, charges and notes as you play, with your D&D Beyond sheet alongside. Unofficial.",
   "icon": "/beyond-sync/icon.svg",
-  "background_url": "/beyond-sync/background.html",
   "action": {
-    "title": "Beyond Sync",
+    "title": "Character Sheet",
     "icon": "/beyond-sync/icon.svg",
     "popover": "/beyond-sync/panel.html",
-    "width": 340,
-    "height": 480
-  }
+    "width": 440,
+    "height": 700
+  },
+  "permissions": [
+    { "name": "clipboard-write", "reason": "To copy your session notes." }
+  ]
 }

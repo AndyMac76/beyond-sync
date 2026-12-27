@@ -2,35 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Beyond Sync</title>
+<title>Character Sheet</title>
 <style>
-:root{--text:#fff;--muted:#ffffffb3;--accent:#bb99ff;--on-accent:#000;--line:#ffffff29;--track:#0006}
-:root[data-mode=LIGHT]{--line:#0000002b;--track:#0002}
-body{margin:0;padding:14px;font:14px/1.45 system-ui,sans-serif;color:var(--text);background:transparent}
-h1{font-size:16px;margin:0 0 10px}h2{font-size:14px;margin:18px 0 6px}
-p{margin:0}.hint{color:var(--muted)}
-article{padding:10px 0;border-bottom:1px solid var(--line)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#mine .row{padding:5px 0}
-.ac,.count{font-variant-numeric:tabular-nums}
-.bar{position:relative;height:22px;margin:6px 0;border-radius:4px;overflow:hidden;background:var(--track)}
-.fill{height:100%;background:#2f7d46}.fill.low{background:#b23a34}
-.bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000}
-.slots{display:flex;align-items:center;gap:8px;font-size:13px;min-height:22px}
-.level{width:58px}.count{margin-left:auto;color:var(--muted)}
-.pips{display:flex;gap:5px}.pips i{width:11px;height:11px;box-sizing:border-box;border:2px solid var(--accent);border-radius:3px}.pips .full{background:var(--accent)}
-button{font:inherit;font-size:13px;padding:5px 10px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer}
-button:disabled{opacity:.5}button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.quiet{background:none;color:var(--muted);padding:4px 0;text-decoration:underline}
-#message:not(:empty){margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+:root{--text:#fff;--muted:#ffffffb3;--accent:#bb99ff;--on-accent:#000;--line:#ffffff2e;--soft:#ffffff17;--menu:#2b3047}
+:root[data-mode=LIGHT]{--line:#00000030;--soft:#00000012;--menu:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;overflow:hidden;font:14px/1.4 system-ui,sans-serif;color:var(--text)}
+button,input,select,textarea,a{font:inherit;color:inherit}
+button,a.b{padding:6px 10px;border:0;border-radius:6px;background:var(--soft);cursor:pointer;white-space:nowrap;text-decoration:none}
+button:hover,a.b:hover{background:var(--line)}
+button:disabled{opacity:.4;cursor:default}
+button.main,[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+button.main:hover,[aria-pressed=true]:hover{background:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input,select,textarea{min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:transparent}
+option{background:var(--menu);color:var(--text)}
+#bar{display:flex;align-items:center;gap:2px;height:48px;flex:none;padding:0 8px;border-bottom:1px solid var(--line)}
+#bar button{background:none}#bar button:hover{background:var(--soft)}
+#bar [aria-current=page]{box-shadow:inset 0 -2px var(--accent);border-radius:0;font-weight:600}
+.gap{flex:1}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+main>section{flex:1;min-height:0;overflow:auto;padding:14px}
+.folded main,.folded #note-form,.folded #warning{display:none}
+h1{font-size:16px;margin:0}h2{font-size:14px;margin:20px 0 6px}
+p{margin:0}.muted,small{color:var(--muted)}small{font-size:12px;margin-right:8px}
+.grow small{margin-left:8px}#notes .grow small{margin-left:0}
+.row{display:flex;gap:6px;align-items:center}.row+.row{margin-top:8px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+#hpline{display:flex;align-items:baseline;gap:8px}
+#hp{font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#max-hp{width:64px;font-size:18px;padding:3px 6px}
+#temp{font-weight:600}
+.meter{height:8px;margin:10px 0 12px;border-radius:4px;overflow:hidden;background:var(--soft)}
+#fill{height:100%;background:#3a9a58}#fill.low{background:#cf4a42}
+#amount{width:84px}
+#deaths{margin-top:12px;padding:10px 12px;border:1px solid #cf4a42;border-radius:8px}
+#deaths .row span:first-child{width:52px}
+.boxes{display:inline-flex;gap:6px}.box{width:24px;height:24px;padding:0;border:2px solid var(--accent);background:none}.box.on{background:var(--accent)}
+ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.number{min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+.step{width:30px;padding:5px 0}.remove,.quiet{background:none;color:var(--muted);padding:5px 7px}
+form.row{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{padding:4px 9px;font-size:13px}
+summary{cursor:pointer;margin-top:20px}summary b{font-weight:600}
+#note-form{flex:none;margin:0;padding:10px;border-top:1px solid var(--line)}
+#todo label{display:flex;gap:8px;align-items:flex-start;width:100%;cursor:pointer}#todo input:checked+span{opacity:.5;text-decoration:line-through}
+#export{width:100%;height:150px;margin-top:8px;font-size:13px;resize:vertical}
+#confirm{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}#confirm .row{margin-top:8px}
+#sheet-tab{padding:0;display:flex;flex-direction:column;overflow:hidden}
+#sheet-view{flex:1;min-height:0;display:flex;flex-direction:column}#sheet-view .row{padding:8px}
+iframe{flex:1;width:100%;border:0;background:#fff}
+.setup{padding:16px;display:grid;gap:10px}.setup label{display:grid;gap:4px}.setup button{justify-self:start}
+#warning{padding:8px 12px;background:#cf4a42;color:#fff}
 </style>
 </head>
 <body>
-<h1>Beyond Sync</h1>
-<div id="party"></div>
-<h2>Your D&amp;D Beyond sheets</h2>
-<div id="mine"></div>
-<p id="message" role="status"></p>
+<nav id="bar" hidden>
+  <button id="to-play">Play</button><button id="to-notes">Notes</button><button id="to-sheet">Sheet</button><button id="to-end">End session</button>
+  <span class="gap"></span>
+  <button id="undo">Undo</button><button id="fold">Hide</button>
+</nav>
+<p id="warning" role="alert" hidden>Your browser is blocking storage here, so nothing will be saved. Copy your notes before closing this.</p>
+
+<form id="setup" class="setup" hidden>
+  <h1>Set up your character</h1>
+  <p class="muted">Use the numbers on your D&amp;D Beyond sheet right now.</p>
+  <label>Max HP <input id="start-max" type="number" min="1" required></label>
+  <label>Current HP (leave empty if full) <input id="start-hp" type="number" min="0"></label>
+  <label>Level (for Hit Dice) <input id="start-level" type="number" min="1" max="20"></label>
+  <button class="main">Start</button>
+  <p class="muted">Everything stays in this browser. Nobody else in the room can see it.</p>
+</form>
+
+<main>
+<section id="play-tab" hidden>
+  <div id="hpline"><span id="hp"></span><span class="muted">/</span><input id="max-hp" type="number" min="1" aria-label="Max HP"><span class="muted">HP</span><span id="temp"></span></div>
+  <div class="meter"><div id="fill"></div></div>
+  <form id="amount-form" class="row">
+    <input id="amount" type="number" min="1" placeholder="Amount" aria-label="Amount">
+    <button type="button" id="damage">Damage</button><button type="button" id="heal">Heal</button><button type="button" id="give-temp">Temp HP</button>
+  </form>
+  <div id="deaths" hidden>
+    <h2 style="margin-top:0">Death saves</h2>
+    <div class="row"><span>Passed</span><span id="good"></span></div>
+    <div class="row"><span>Failed</span><span id="bad"></span></div>
+    <p id="fate" class="muted" style="margin-top:8px"></p>
+  </div>
+
+  <h2>Charges</h2>
+  <ul id="charges"></ul>
+  <form id="charge-form" class="row">
+    <input id="charge-name" class="grow" placeholder="Wand, arrows, feature..." aria-label="Charge name">
+    <input id="charge-max" type="number" min="1" placeholder="Max" aria-label="Maximum charges" style="width:62px">
+    <select id="charge-resets" aria-label="Comes back on"><option value="long">Long rest</option><option value="short">Short rest</option><option value="never">No reset</option></select>
+    <button>Add</button>
+  </form>
+  <div class="row" style="margin-top:12px"><button id="short">Short rest</button><button id="long">Long rest</button></div>
+
+  <h2>Items and money</h2>
+  <ul id="items"></ul>
+  <form id="item-form" class="row"><input id="item" class="grow" placeholder="Item" aria-label="Item"><button>Gained</button><button type="button" id="lost">Lost</button></form>
+  <form id="coin-form" class="row">
+    <input id="coin-amount" class="grow" type="number" min="1" placeholder="Money" aria-label="Amount of money">
+    <select id="coin-kind" aria-label="Coin"><option>gp</option><option>sp</option><option>cp</option><option>ep</option><option>pp</option></select>
+    <button>Gained</button><button type="button" id="spend">Spent</button>
+  </form>
+  <p id="coins" class="muted" style="margin-top:8px"></p>
+
+  <details><summary><b>Conditions:</b> <span id="condition-count"></span></summary>
+    <div id="conditions" class="chips"></div>
+    <div class="row"><span>Exhaustion</span><span id="exhaustion"></span></div>
+  </details>
+</section>
+
+<section id="notes-tab" hidden>
+  <p id="no-notes" class="muted">Nothing yet. Type below and press Enter.</p>
+  <ul id="notes"></ul>
+</section>
+
+<section id="sheet-tab" hidden>
+  <form id="sheet-setup" class="setup">
+    <h1>Your D&amp;D Beyond sheet</h1>
+    <label>Paste its web address <input id="link" placeholder="https://www.dndbeyond.com/characters/..." autocomplete="off"></label>
+    <button class="main">Open sheet</button>
+    <p id="link-error" role="alert"></p>
+  </form>
+  <div id="sheet-view" hidden>
+    <div class="row"><button data-width="440">Small</button><button data-width="720">Medium</button><button data-width="1240">Large</button><span class="gap"></span><button id="change-sheet">Change</button><a class="b" id="newtab" target="_blank" rel="noopener">New tab</a></div>
+    <iframe id="sheet" title="D&amp;D Beyond character sheet"></iframe>
+  </div>
+</section>
+
+<section id="end-tab" hidden>
+  <h2 style="margin-top:0">1. Update D&amp;D Beyond</h2>
+  <p id="no-changes" class="muted">Nothing has changed.</p>
+  <ul id="todo"></ul>
+  <h2>2. Copy your notes for Claude</h2>
+  <div class="row"><button id="copy" class="main">Copy session</button><button id="copy-last">Copy previous session</button></div>
+  <textarea id="export" readonly aria-label="Session text"></textarea>
+  <h2>3. Get ready for next time</h2>
+  <button id="finish">D&amp;D Beyond is up to date</button>
+  <div id="confirm" hidden><p>This clears tonight's notes, items and money. HP and charges carry over.</p><div class="row"><button id="really" class="main">Clear and carry on</button><button id="cancel">Cancel</button></div></div>
+</section>
+</main>
+
+<form id="note-form" class="row" hidden>
+  <select id="tag" aria-label="Kind of note"><option>Note</option><option>NPC</option><option>Quest</option><option>Loot</option><option>Combat</option><option>Place</option></select>
+  <input id="note" class="grow" placeholder="Jot something down" aria-label="Note" autocomplete="off"><button>Add</button>
+</form>
 <script src="panel.js"></script>
 </body>
 </html>
