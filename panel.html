@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beyond Sync</title>
+<style>
+:root{--text:#fff;--muted:#ffffffb3;--accent:#bb99ff;--on-accent:#000;--line:#ffffff29;--track:#0006}
+:root[data-mode=LIGHT]{--line:#0000002b;--track:#0002}
+body{margin:0;padding:14px;font:14px/1.45 system-ui,sans-serif;color:var(--text);background:transparent}
+h1{font-size:16px;margin:0 0 10px}h2{font-size:14px;margin:18px 0 6px}
+p{margin:0}.hint{color:var(--muted)}
+article{padding:10px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#mine .row{padding:5px 0}
+.ac,.count{font-variant-numeric:tabular-nums}
+.bar{position:relative;height:22px;margin:6px 0;border-radius:4px;overflow:hidden;background:var(--track)}
+.fill{height:100%;background:#2f7d46}.fill.low{background:#b23a34}
+.bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000}
+.slots{display:flex;align-items:center;gap:8px;font-size:13px;min-height:22px}
+.level{width:58px}.count{margin-left:auto;color:var(--muted)}
+.pips{display:flex;gap:5px}.pips i{width:11px;height:11px;box-sizing:border-box;border:2px solid var(--accent);border-radius:3px}.pips .full{background:var(--accent)}
+button{font:inherit;font-size:13px;padding:5px 10px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+button:disabled{opacity:.5}button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.quiet{background:none;color:var(--muted);padding:4px 0;text-decoration:underline}
+#message:not(:empty){margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Beyond Sync</h1>
+<div id="party"></div>
+<h2>Your D&amp;D Beyond sheets</h2>
+<div id="mine"></div>
+<p id="message" role="status"></p>
+<script src="panel.js"></script>
+</body>
+</html>

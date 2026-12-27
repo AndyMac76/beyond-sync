@@ -1,0 +1,15 @@
+{
+  "name": "Beyond Sync",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Keeps HP, AC and spell slots in step with your open D&D Beyond sheet. Unofficial.",
+  "icon": "/beyond-sync/icon.svg",
+  "background_url": "/beyond-sync/background.html",
+  "action": {
+    "title": "Beyond Sync",
+    "icon": "/beyond-sync/icon.svg",
+    "popover": "/beyond-sync/panel.html",
+    "width": 340,
+    "height": 480
+  }
+}
