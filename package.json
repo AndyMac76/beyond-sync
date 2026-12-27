@@ -1,0 +1,14 @@
+{
+  "name": "beyond-sync",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/background.js src/panel.js --bundle --minify --format=iife --outdir=beyond-sync"
+  },
+  "dependencies": {
+    "@owlbear-rodeo/sdk": "^3.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

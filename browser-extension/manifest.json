@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Beyond Sync companion",
+  "version": "1.0.0",
+  "description": "Reads HP, AC and spell slots from your open D&D Beyond sheet and passes them to the Beyond Sync Owlbear Rodeo extension.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.dndbeyond.com/characters/*"],
+      "js": ["read-sheet.js", "watch-sheet.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.dndbeyond.com/characters/*"],
+      "js": ["page-slots.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.github.io/beyond-sync/*"],
+      "js": ["bridge.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}
