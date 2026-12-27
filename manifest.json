@@ -1,6 +1,6 @@
 {
   "name": "Character Sheet",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "manifest_version": 1,
   "description": "Track HP, death saves, charges and notes as you play, with your D&D Beyond sheet alongside. Unofficial.",
   "icon": "/beyond-sync/icon.svg",
@@ -12,6 +12,9 @@
     "height": 700
   },
   "permissions": [
-    { "name": "clipboard-write", "reason": "To copy your session notes." }
+    {
+      "name": "clipboard-write",
+      "reason": "To copy your session notes."
+    }
   ]
 }

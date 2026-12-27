@@ -49,6 +49,13 @@ summary{cursor:pointer;margin-top:20px}summary b{font-weight:600}
 #todo label{display:flex;gap:8px;align-items:flex-start;width:100%;cursor:pointer}#todo input:checked+span{opacity:.5;text-decoration:line-through}
 #export{width:100%;height:150px;margin-top:8px;font-size:13px;resize:vertical}
 #confirm{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}#confirm .row{margin-top:8px}
+#ac{font-size:18px;font-weight:600}
+#search{width:100%}
+#stats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0}#stats div{display:flex;gap:5px}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.entry{padding:7px 0;border-bottom:1px solid var(--line)}.entry b{font-weight:600}.entry p{color:var(--muted)}
+.attack{display:flex;gap:10px}.attack b{flex:1}.attack span{font-variant-numeric:tabular-nums}
+.columns{columns:2;column-gap:20px}.columns .entry{break-inside:avoid;display:flex;justify-content:space-between}.columns p{color:var(--text)}
+#bar button{padding:6px 7px}
 #sheet-tab{padding:0;display:flex;flex-direction:column;overflow:hidden}
 #sheet-view{flex:1;min-height:0;display:flex;flex-direction:column}#sheet-view .row{padding:8px}
 iframe{flex:1;width:100%;border:0;background:#fff}
@@ -58,7 +65,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </head>
 <body>
 <nav id="bar" hidden>
-  <button id="to-play">Play</button><button id="to-notes">Notes</button><button id="to-sheet">Sheet</button><button id="to-end">End session</button>
+  <button id="to-play">Play</button><button id="to-notes">Notes</button><button id="to-abilities">Abilities</button><button id="to-sheet">Sheet</button><button id="to-end">End</button>
   <span class="gap"></span>
   <button id="undo">Undo</button><button id="fold">Hide</button>
 </nav>
@@ -71,12 +78,14 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   <label>Current HP (leave empty if full) <input id="start-hp" type="number" min="0"></label>
   <label>Level (for Hit Dice) <input id="start-level" type="number" min="1" max="20"></label>
   <button class="main">Start</button>
+  <p>Or, if you have a character file:</p>
+  <button type="button" class="load">Load a file</button>
   <p class="muted">Everything stays in this browser. Nobody else in the room can see it.</p>
 </form>
 
 <main>
 <section id="play-tab" hidden>
-  <div id="hpline"><span id="hp"></span><span class="muted">/</span><input id="max-hp" type="number" min="1" aria-label="Max HP"><span class="muted">HP</span><span id="temp"></span></div>
+  <div id="hpline"><span id="hp"></span><span class="muted">/</span><input id="max-hp" type="number" min="1" aria-label="Max HP"><span class="muted">HP</span><span id="temp"></span><span class="gap"></span><span id="ac"></span></div>
   <div class="meter"><div id="fill"></div></div>
   <form id="amount-form" class="row">
     <input id="amount" type="number" min="1" placeholder="Amount" aria-label="Amount">
@@ -120,6 +129,17 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   <ul id="notes"></ul>
 </section>
 
+<section id="abilities-tab" hidden>
+  <div id="no-info"><p class="muted">Load a character file to see your attacks, skills and features here. Claude can make you one from your character sheet.</p><button class="load main" style="margin-top:10px">Load a character file</button></div>
+  <div id="info" hidden>
+    <input id="search" type="search" placeholder="Search abilities and kit" aria-label="Search abilities and kit">
+    <dl id="stats"></dl>
+    <div id="attacks"></div>
+    <div id="sections"></div>
+    <p id="no-match" class="muted" hidden>Nothing matches that.</p>
+  </div>
+</section>
+
 <section id="sheet-tab" hidden>
   <form id="sheet-setup" class="setup">
     <h1>Your D&amp;D Beyond sheet</h1>
@@ -143,8 +163,13 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   <h2>3. Get ready for next time</h2>
   <button id="finish">D&amp;D Beyond is up to date</button>
   <div id="confirm" hidden><p>This clears tonight's notes, items and money. HP and charges carry over.</p><div class="row"><button id="really" class="main">Clear and carry on</button><button id="cancel">Cancel</button></div></div>
+  <h2>Files</h2>
+  <p class="muted">A backup keeps everything safe if your browser data gets cleared.</p>
+  <div class="row" style="margin-top:8px"><button id="backup">Save a backup</button><button class="load">Load a file</button></div>
+  <p id="file-message" role="status" style="margin-top:8px"></p>
 </section>
 </main>
+<input id="file" type="file" accept=".json,application/json" hidden>
 
 <form id="note-form" class="row" hidden>
   <select id="tag" aria-label="Kind of note"><option>Note</option><option>NPC</option><option>Quest</option><option>Loot</option><option>Combat</option><option>Place</option></select>
