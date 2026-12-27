@@ -49,6 +49,11 @@ summary{cursor:pointer;margin-top:20px}summary b{font-weight:600}
 #todo label{display:flex;gap:8px;align-items:flex-start;width:100%;cursor:pointer}#todo input:checked+span{opacity:.5;text-decoration:line-through}
 #export{width:100%;height:150px;margin-top:8px;font-size:13px;resize:vertical}
 #confirm{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}#confirm .row{margin-top:8px}
+.tick{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}#share-list{margin:6px 0 0 20px;padding:0;border:0}#share-list legend{padding:0 0 4px}
+.member{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.member .top{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:16px}
+.member .meter{margin:6px 0 8px}.member .meter div{height:100%;background:#3a9a58}.member .meter .low{background:#cf4a42}
+.member details{margin-top:6px}.member summary{margin:0}.member details p{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.member .down{color:var(--text);font-weight:600}
 #ac{font-size:18px;font-weight:600}
 #search{width:100%}
 #stats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0}#stats div{display:flex;gap:5px}dt{color:var(--muted)}dd{margin:0;font-weight:600}
@@ -65,7 +70,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </head>
 <body>
 <nav id="bar" hidden>
-  <button id="to-play">Play</button><button id="to-notes">Notes</button><button id="to-abilities">Abilities</button><button id="to-sheet">Sheet</button><button id="to-end">End</button>
+  <button id="to-party" hidden>Party</button><button id="to-play">Play</button><button id="to-notes">Notes</button><button id="to-abilities">Abilities</button><button id="to-sheet">Sheet</button><button id="to-end">End</button>
   <span class="gap"></span>
   <button id="undo">Undo</button><button id="fold">Hide</button>
 </nav>
@@ -84,6 +89,11 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 </form>
 
 <main>
+<section id="party-tab" hidden>
+  <p id="no-party" class="muted">Nobody is sharing yet. Players can tick "Share this character with the GM" at the bottom of their Play tab.</p>
+  <div id="party"></div>
+</section>
+
 <section id="play-tab" hidden>
   <div id="hpline"><span id="hp"></span><span class="muted">/</span><input id="max-hp" type="number" min="1" aria-label="Max HP"><span class="muted">HP</span><span id="temp"></span><span class="gap"></span><span id="ac"></span></div>
   <div class="meter"><div id="fill"></div></div>
@@ -122,6 +132,11 @@ iframe{flex:1;width:100%;border:0;background:#fff}
     <div id="conditions" class="chips"></div>
     <div class="row"><span>Exhaustion</span><span id="exhaustion"></span></div>
   </details>
+
+  <h2>Sharing</h2>
+  <label class="tick"><input id="share" type="checkbox"><span>Share this character with the GM</span></label>
+  <fieldset id="share-list" hidden><legend class="muted">Untick anything you want to keep to yourself.</legend><div id="share-items"></div><p class="muted">Single notes tagged Private are never shared.</p></fieldset>
+  <p id="share-error" role="alert"></p>
 </section>
 
 <section id="notes-tab" hidden>
@@ -172,7 +187,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <input id="file" type="file" accept=".json,application/json" hidden>
 
 <form id="note-form" class="row" hidden>
-  <select id="tag" aria-label="Kind of note"><option>Note</option><option>NPC</option><option>Quest</option><option>Loot</option><option>Combat</option><option>Place</option></select>
+  <select id="tag" aria-label="Kind of note"><option>Note</option><option>NPC</option><option>Quest</option><option>Loot</option><option>Combat</option><option>Place</option><option>Private</option></select>
   <input id="note" class="grow" placeholder="Jot something down" aria-label="Note" autocomplete="off"><button>Add</button>
 </form>
 <script src="panel.js"></script>
